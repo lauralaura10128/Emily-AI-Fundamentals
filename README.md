@@ -229,9 +229,11 @@ incomplete in that project. In summary:
 - **Claude** (Anthropic) was used across all three projects — for working through
   approaches, debugging, and reviewing documentation. Specifics are noted in each
   project's README.
-- **No external code was copied in.** All three projects are written from scratch.
-  There are no frameworks and no runtime dependencies; the only libraries used are
-  `requests` and `beautifulsoup4` in `get-books` and `jsdom` for `zapp`'s tests.
+- **No code was copied from external sources.** There are no frameworks and no
+  runtime dependencies; the only libraries used are `requests` and `beautifulsoup4`
+  in `get-books` and `jsdom` for `zapp`'s tests. Parts were written with Claude's
+  help rather than entirely by hand — each project's README says which, and
+  `get-books` lists the specific changes Claude made.
 - **Third-party data and services**, all free and used within their terms:
   [books.toscrape.com](https://books.toscrape.com) (a sandbox provided for scraping
   practice), [Supabase](https://supabase.com), [Open-Meteo](https://open-meteo.com),

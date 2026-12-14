@@ -46,7 +46,9 @@ Everything else needs no network at all:
   holidays.
 - **Clock, greeting and countdown** come from the system clock.
 
-No analytics, no tracking, no accounts. Nothing about you is sent anywhere.
+No analytics, no tracking, no accounts. Nothing that is *stored* — your name,
+priorities, notes — is ever sent anywhere. The one exception is the search bar: a
+query you submit goes to Google, exactly as it would from any other search box.
 
 ## Data persistence
 
