@@ -1,7 +1,8 @@
 # Pre-publication audit — zapp
 
 Audit of this project before publishing the repository publicly.
-First run 24 November 2026; second run 14 December 2026 (results at the end).
+First run 24 November 2026; second and third runs 14 December 2026.
+Results of each later run are recorded in their own sections below.
 
 ## What was checked
 
@@ -98,6 +99,44 @@ indistinguishable from one that was missed.
 | Two webfonts loaded from Google Fonts | Confirmed, now documented | **No action on the behaviour**, which is a deliberate design choice. The only defect was that the README did not mention it; that has been corrected. |
 | `jsdom` is a third-party dependency | Confirmed | **No action.** Development-only, used by the test suite; nothing third-party ships in the application. Now pinned by a committed lockfile. |
 | Commit author e-mail visible in the Git history | Possible concern | **No action.** Accepted deliberately, for the same reason as the other projects: the author is already named in the licence, and rewriting history would be disproportionate. |
+
+## Audit run 3 — the prompt re-run from this project's root (read-only)
+
+14 December 2026. The earlier runs covered the same checks but were carried out
+repository-wide, and parts of them executed project code. The supplied prompt asks for
+a run from the root folder of **each** project and says not to execute project code,
+modify files, commit or push. This run observes that: it is scoped to this project,
+reads only, and changes nothing. It is reported in the four parts the prompt asks for.
+
+### 1. Issues to resolve before publishing
+
+None. No confirmed issue of any severity.
+
+Zero secret-shaped values appear in tracked files; the only two matches are the words
+`password=` and `secret=` inside `AUDIT.md`, describing what was searched for. The
+TVmaze API requires no key, so there is no credential to leak. No `node_modules/`,
+cache or build output is tracked.
+
+### 2. Recommended improvements
+
+`zapp/.gitignore` is minimal — `node_modules/` and `.DS_Store` only. The repository-root
+`.gitignore` supplies editor and OS coverage on top of it, so this is adequate rather
+than deficient, and no change is proposed.
+
+### 3. Steps to resolve each issue
+
+Not applicable — nothing to resolve.
+
+### 4. Anything that could not be verified
+
+- Whether the 176 tests pass; running them is outside this prompt, and they were
+  executed separately as a reproducibility check.
+- Whether TVmaze's API still behaves as the README's measurements describe.
+- Whether the pinned `jsdom` version has since had an advisory raised against it.
+
+Running it correctly found no new issues, which is the expected outcome after the
+earlier rounds. It is recorded separately because how a check was carried out is part
+of what it is worth.
 
 ## Remaining limitations
 

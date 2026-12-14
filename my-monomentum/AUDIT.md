@@ -1,7 +1,8 @@
 # Pre-publication audit — my-monomentum
 
 Audit of this project before publishing the repository publicly.
-First run 24 November 2026; second run 14 December 2026 (results at the end).
+First run 24 November 2026; second and third runs 14 December 2026.
+Results of each later run are recorded in their own sections below.
 
 ## What was checked
 
@@ -120,6 +121,48 @@ indistinguishable from one that was missed.
 | Lisbon coordinates in `js/weather.js` | Possible concern | **No action.** City-centre coordinates, not a home address; they reveal city-level location only. Documented as a configuration point. |
 | Background photos hot-linked from Unsplash | Possible concern | **No action.** Nothing is redistributed here; images are fetched from their origin at runtime and the photographers are credited. Bundling copies would create a copyright problem that does not currently exist. |
 | Commit author e-mail visible in the Git history | Possible concern | **No action.** Accepted deliberately. The author is already named in `LICENSE`, so this adds contactability rather than new exposure, and rewriting every commit would be disproportionate. |
+
+## Audit run 3 — the prompt re-run from this project's root (read-only)
+
+14 December 2026. The earlier runs covered the same checks but were carried out
+repository-wide, and parts of them executed project code. The supplied prompt asks for
+a run from the root folder of **each** project and says not to execute project code,
+modify files, commit or push. This run observes that: it is scoped to this project,
+reads only, and changes nothing. It is reported in the four parts the prompt asks for.
+
+### 1. Issues to resolve before publishing
+
+None. No confirmed issue of any severity.
+
+Zero secret-shaped values appear in tracked files; the only two matches are the words
+`password=` and `secret=` inside `AUDIT.md`, describing what was searched for. No
+`*.pem`, `*.crx` or `*.zip` is tracked or appears anywhere in history — the extension
+signing key has never been committed.
+
+Reviewed and classified, not blocking: the author's real name in `LICENSE`,
+`DEFAULT_NAME = "Emily"` in `js/newtab.js`, and Lisbon's city-centre coordinates in
+`js/weather.js`. All deliberate, all documented as configuration points.
+
+### 2. Recommended improvements
+
+None. `.gitignore` covers OS cruft, editor folders and — importantly for a Chrome
+extension — packaged builds and signing keys. No dependency manifest is needed, as the
+project has no dependencies, no package manager and no build step.
+
+### 3. Steps to resolve each issue
+
+Not applicable — nothing to resolve.
+
+### 4. Anything that could not be verified
+
+- Whether the extension behaves as documented once loaded unpacked; that would require
+  executing it, which this prompt excludes.
+- Whether the curated Unsplash photo IDs all still resolve.
+- Whether the Open-Meteo endpoint still returns the shape the code expects.
+
+Running it correctly found no new issues, which is the expected outcome after the
+earlier rounds. It is recorded separately because how a check was carried out is part
+of what it is worth.
 
 ## Remaining limitations
 

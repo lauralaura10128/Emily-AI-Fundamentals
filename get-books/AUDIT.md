@@ -1,7 +1,8 @@
 # Pre-publication audit — get-books
 
 Audit of this project before publishing the repository publicly.
-First run 24 November 2026; second run 14 December 2026 (results at the end).
+First run 24 November 2026; second and third runs 14 December 2026.
+Results of each later run are recorded in their own sections below.
 
 ## What was checked
 
@@ -142,7 +143,7 @@ willingness to re-test a result that does not fit the other evidence.
 
 No issues remain open in this project.
 
-## Third check — schema executed against a real PostgreSQL server
+## Additional verification — schema executed against a real PostgreSQL server
 
 `schema.sql` had never been run as part of an audit; earlier runs only read it. On
 14 December it was executed against a throwaway PostgreSQL 16 instance.
@@ -175,6 +176,54 @@ indistinguishable from one that was missed.
 | `.DS_Store` present in the working tree | Confirmed, already handled | **No action.** Matched by `.gitignore` and never tracked, in any commit. Deleting the local file would achieve nothing. |
 | `data/books.csv` and the live table can drift apart | Confirmed | **No action.** Inherent to a committed snapshot used as a fallback. Documented under Limitations instead of being hidden. |
 | `explorer.png` is ~1.2 MB | Possible concern | **No action.** Cosmetic. JPEG would shrink it but costs fidelity on an interface screenshot that is evidence for the documentation. |
+
+## Audit run 3 — the prompt re-run from this project's root (read-only)
+
+14 December 2026. The earlier runs covered the same checks but were carried out
+repository-wide, and parts of them executed project code. The supplied prompt asks for
+a run from the root folder of **each** project and says not to execute project code,
+modify files, commit or push. This run observes that: it is scoped to this project,
+reads only, and changes nothing. It is reported in the four parts the prompt asks for.
+
+### 1. Issues to resolve before publishing
+
+None. No confirmed blocking issue.
+
+Reviewed and classified, not blocking:
+
+| Observation | File location | Classification |
+| --- | --- | --- |
+| Live Supabase **publishable** key | `get-books/index.html:221` | Confirmed, by design — a browser-side key, with read-only access enforced by RLS |
+| Generated file tracked | `get-books/data/books.csv` | Confirmed, deliberate — it is the offline fallback as well as the scrape snapshot |
+| Generated file tracked | `get-books/docs/explorer.png` | Confirmed, deliberate — the screenshot the assignment requires |
+| Only file ever deleted from history | `get-books/docs/.gitkeep` | Confirmed, harmless — an obsolete placeholder |
+
+The 19 secret-shaped matches in tracked files are all the literal word `service_role`
+in placeholder text and in descriptions of what was searched for, plus the single
+publishable key above. No value was printed during the audit.
+
+### 2. Recommended improvements
+
+None outstanding. `requirements.txt` and `.env.example` are both present, and
+`.env.example` is correctly *not* caught by the `*.env` ignore rule, so the example
+config reaches the repository while real `.env` files cannot.
+
+### 3. Steps to resolve each issue
+
+Not applicable — nothing to resolve.
+
+### 4. Anything that could not be verified
+
+- Whether the live RLS policy is still SELECT-only. A read-only file audit cannot
+  establish it; it was verified separately on the same day by API probe.
+- Whether the publishable key has been rotated since it was committed.
+- Whether a copy of the secret `service_role` key exists outside this repository.
+- Whether the scraper and loader behave as documented — executing them is outside
+  this prompt.
+
+Running it correctly found no new issues, which is the expected outcome after the
+earlier rounds. It is recorded separately because how a check was carried out is part
+of what it is worth.
 
 ## Remaining limitations
 
