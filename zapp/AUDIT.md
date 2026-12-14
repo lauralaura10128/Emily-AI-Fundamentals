@@ -86,6 +86,19 @@ Re-checks performed, and their results:
 
 No issues remain open in this project.
 
+## Findings reviewed that did not require action
+
+Not every finding is a defect. These were examined and deliberately left as they are;
+the reasoning is recorded because a finding dismissed without explanation is
+indistinguishable from one that was missed.
+
+| Finding | Classification | Decision and reasoning |
+| --- | --- | --- |
+| Poster art hot-linked from TVmaze | Possible concern | **No action.** No images are redistributed in this repository; they are fetched from TVmaze at runtime and TVmaze is credited as the source. |
+| Two webfonts loaded from Google Fonts | Confirmed, now documented | **No action on the behaviour**, which is a deliberate design choice. The only defect was that the README did not mention it; that has been corrected. |
+| `jsdom` is a third-party dependency | Confirmed | **No action.** Development-only, used by the test suite; nothing third-party ships in the application. Now pinned by a committed lockfile. |
+| Commit author e-mail visible in the Git history | Possible concern | **No action.** Accepted deliberately, for the same reason as the other projects: the author is already named in the licence, and rewriting history would be disproportionate. |
+
 ## Remaining limitations
 
 - **`jsdom` is the single dependency** and is now pinned, but it is a development

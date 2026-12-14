@@ -142,6 +142,40 @@ willingness to re-test a result that does not fit the other evidence.
 
 No issues remain open in this project.
 
+## Third check — schema executed against a real PostgreSQL server
+
+`schema.sql` had never been run as part of an audit; earlier runs only read it. On
+14 December it was executed against a throwaway PostgreSQL 16 instance.
+
+| Check | Result |
+| --- | --- |
+| Applies to an empty database | Clean, `psql` exit code 0 |
+| Applies a second time (idempotent) | Clean, exit code 0, no errors |
+| Resulting columns | `id, title, category, price_gbp, availability, rating, num_available, detail_url, image_url, scraped_at` |
+| Row level security | Enabled |
+| Resulting policy | `Public read access | cmd=SELECT | roles=anon,authenticated` — identical to the live table |
+
+**New issue found, now fixed:** on a *plain* PostgreSQL server the script fails with
+`role "anon" does not exist`, because those roles are created by Supabase. Since RLS
+is enabled by the statement immediately before, a failure there would leave the table
+protected with no policy — unreadable. The file is written for Supabase and works
+there, but its header said "Supabase / Postgres schema", which implied otherwise. The
+header now states the dependency explicitly and says what to do to run it elsewhere.
+
+## Findings reviewed that did not require action
+
+Not every finding is a defect. These were examined and deliberately left as they are;
+the reasoning is recorded because a finding dismissed without explanation is
+indistinguishable from one that was missed.
+
+| Finding | Classification | Decision and reasoning |
+| --- | --- | --- |
+| A live Supabase **publishable** key is committed in `index.html` | Confirmed, by design | **No action.** A static page cannot query the database without a browser key, and this is the key type meant for that. Safety depends on RLS, which was tested rather than assumed: reads only, nothing else reachable. Rotating it would change nothing — the replacement would be equally public. |
+| No secret in Git history, so no rotation and no history rewrite | Confirmed | **No action, and this is a decision rather than an absence.** The brief requires rotating and removing any committed secret. The full-history scan found none, so neither step applies. Rewriting history without cause would discard the commit record. |
+| `.DS_Store` present in the working tree | Confirmed, already handled | **No action.** Matched by `.gitignore` and never tracked, in any commit. Deleting the local file would achieve nothing. |
+| `data/books.csv` and the live table can drift apart | Confirmed | **No action.** Inherent to a committed snapshot used as a fallback. Documented under Limitations instead of being hidden. |
+| `explorer.png` is ~1.2 MB | Possible concern | **No action.** Cosmetic. JPEG would shrink it but costs fidelity on an interface screenshot that is evidence for the documentation. |
+
 ## Remaining limitations
 
 - **The publishable key is permanent in Git history.** This is acceptable because it

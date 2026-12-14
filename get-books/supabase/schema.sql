@@ -1,4 +1,13 @@
--- Supabase / Postgres schema for the scraped books.
+-- Supabase schema for the scraped books.
+--
+-- TARGET: this file is written for Supabase, not for a plain PostgreSQL server.
+-- The policy at the bottom grants access to the roles `anon` and `authenticated`,
+-- which Supabase creates and grants table privileges to for you. On a vanilla
+-- Postgres install those roles do not exist, so the final statement fails with
+-- `role "anon" does not exist` -- and because RLS is enabled just above it, the
+-- table would be left protected with no policy, i.e. unreadable. To run this
+-- outside Supabase, create those two roles and grant them `select` on the table
+-- first.
 -- Run this once in your Supabase project:  Dashboard -> SQL Editor -> paste -> Run.
 
 create table if not exists public.books (

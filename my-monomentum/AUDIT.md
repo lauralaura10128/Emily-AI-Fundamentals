@@ -107,6 +107,20 @@ Re-checks performed, and their results:
 
 No issues remain open in this project.
 
+## Findings reviewed that did not require action
+
+Not every finding is a defect. These were examined and deliberately left as they are;
+the reasoning is recorded because a finding dismissed without explanation is
+indistinguishable from one that was missed.
+
+| Finding | Classification | Decision and reasoning |
+| --- | --- | --- |
+| Author's real name in `LICENSE` | Possible concern | **No action.** A copyright line naming the author is the point of an MIT licence. Removing it would make the licence meaningless. |
+| `DEFAULT_NAME = "Emily"` in `js/newtab.js` | Possible concern | **No action.** A first name only, as the default greeting, editable in the interface. Documented as a configuration point. |
+| Lisbon coordinates in `js/weather.js` | Possible concern | **No action.** City-centre coordinates, not a home address; they reveal city-level location only. Documented as a configuration point. |
+| Background photos hot-linked from Unsplash | Possible concern | **No action.** Nothing is redistributed here; images are fetched from their origin at runtime and the photographers are credited. Bundling copies would create a copyright problem that does not currently exist. |
+| Commit author e-mail visible in the Git history | Possible concern | **No action.** Accepted deliberately. The author is already named in `LICENSE`, so this adds contactability rather than new exposure, and rewriting every commit would be disproportionate. |
+
 ## Remaining limitations
 
 - **Background images are hot-linked from Unsplash** rather than bundled. The photos
