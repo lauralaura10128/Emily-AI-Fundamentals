@@ -92,7 +92,7 @@ So the project covers the full path end to end: **scrape → CSV → database �
 
 ```bash
 pip install requests beautifulsoup4
-python get-books/scraper/books_scraper.py   # writes books.csv
+python get-books/scraper/books_scraper.py --output get-books/data/books.csv
 open get-books/index.html                   # the explorer
 ```
 
