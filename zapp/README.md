@@ -15,7 +15,9 @@ part, since several of those limits aren't documented.
 
 Open `zapp.html` in a browser and it works. TVmaze sends
 `Access-Control-Allow-Origin: *`, so it runs straight from `file://` or any static
-host.
+host. The only requests it makes are to the TVmaze API, TVmaze's image host, and
+Google Fonts for two webfaces; with no network it still opens, but there is nothing
+to show.
 
 ## Features
 
@@ -126,7 +128,11 @@ Open `zapp.html` in any browser. No install, no sign-up, no key.
 
 ## Setup
 
-**Dependencies:** none to run. `jsdom` only for the test suite.
+**Dependencies:** none to run — any modern browser opens `zapp.html`.
+
+The test suite needs **Node.js 22.22.2+, 24.15.0+ or 26+**; the pinned `jsdom`
+(31.0.1) declares `^22.22.2 || ^24.15.0 || >=26.0.0`, so `npm install` fails on
+anything older. `node --version` to check.
 
 **Run it**
 
