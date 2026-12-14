@@ -129,14 +129,16 @@ Re-checks performed, and their results:
 | `.gitignore` coverage | Adequate; a stray `books.csv` at the repository root is now ignored too |
 | Dependency manifest and config example present | Yes — `requirements.txt`, `.env.example` (placeholders only) |
 | RLS present in `schema.sql` | **Now yes** — was the new finding above |
-| Live RLS policy still SELECT-only | **Not re-checkable today** — the Supabase project has auto-paused again (the API returns HTTP 526), so the live table could not be queried. It was verified on 24 November by API probe and by reading `pg_policies`. The schema fix above means the guarantee no longer depends on the live project's state |
+| Live RLS policy still SELECT-only | Yes — re-probed on 14 December: schema introspection refused, insert rejected with `42501`, update against a real row affected 0 rows, row count unchanged at 1,000. The policy itself was read from `pg_policies` on 24 November |
 | README covers all seven required topics | Yes |
 
-**Observed during this run:** the Supabase project had auto-paused after about three
-weeks of inactivity, so the live API was unreachable. The explorer therefore serves
-the committed CSV snapshot and still renders — which is the fallback added earlier
-doing exactly its job, confirmed under real conditions rather than a simulated
-outage. Resuming the project in the Supabase dashboard restores the live path.
+**A note on method.** During this run one request to the live API returned HTTP 526
+and was initially taken as evidence that the project had auto-paused. That was wrong:
+the same run had already received a valid `401` with a Supabase error body from the
+API root, which a paused project cannot produce. Re-testing showed the project
+healthy and serving all 1,000 rows; the 526 was transient. The conclusion was
+corrected before publication. Recorded here because an audit is only as good as its
+willingness to re-test a result that does not fit the other evidence.
 
 No issues remain open in this project.
 
