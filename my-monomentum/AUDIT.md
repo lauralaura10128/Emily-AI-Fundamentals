@@ -41,12 +41,19 @@ appears anywhere in the Git history.
 `manifest.json` requests the minimum: the `storage` permission, and host permissions
 for exactly the two hosts above — no broad `<all_urls>` grant.
 
-### Data handling — nothing leaves the browser
+### Data handling — stored data stays local; the search bar is the one exception
 
 All state (name, priorities, notes, cached weather, background and quote) is written
 to `chrome.storage.local`, with a `localStorage` fallback. There is no account, no
-analytics, no telemetry and no third-party script. Nothing the user types is
+analytics, no telemetry and no third-party script. None of the **stored** data is
 transmitted anywhere.
+
+**The one thing that does leave the browser is a search query.** The search bar
+navigates to `https://www.google.com/search?q=…` (`js/newtab.js`), so anything typed
+there and submitted goes to Google, exactly as it would from any other search box.
+This is the feature working as intended, not a leak, but it is the reason a blanket
+"nothing the user types is transmitted" claim would be wrong. Names, priorities and
+notes are never sent anywhere.
 
 ### Personal data — present, intentional, and low-risk
 
