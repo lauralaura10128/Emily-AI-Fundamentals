@@ -1,7 +1,7 @@
 # Pre-publication audit — zapp
 
 Audit of this project before publishing the repository publicly.
-Date: 24 November 2026. Re-run after the fixes below were applied.
+First run 24 November 2026; second run 14 December 2026 (results at the end).
 
 ## What was checked
 
@@ -58,6 +58,33 @@ a JSON list the user controls.
 | --- | --- |
 | `.gitignore` excluded `package-lock.json`, so `npm install` was not reproducible — a future `jsdom` release could silently break the test suite for anyone cloning the repository | Removed that rule and committed a lockfile pinning the full dependency tree (29 packages, `jsdom` 31.0.1) |
 | Repository had no licence at its root | Added MIT `LICENSE` at the repository root (matching the `"license": "MIT"` already declared in `package.json`) |
+
+## Second run — 14 December 2026
+
+Re-audited after an external review of the published repository.
+
+**New issue found, now fixed:** the pinned `jsdom` 31.0.1 declares
+`engines: ^22.22.2 || ^24.15.0 || >=26.0.0`, so `npm install` fails outright on
+Node 20 or an older Node 22. The README gave no required version, so anyone cloning
+the repository on an older runtime would hit an unexplained failure. The Setup
+section now states it. Pinning the lockfile in the first run is what made this
+requirement concrete enough to notice.
+
+**Also corrected:** the README described the app's network use only in terms of
+TVmaze, omitting the Google Fonts request that this file already listed.
+
+Re-checks performed, and their results:
+
+| Check | Result |
+| --- | --- |
+| Secrets in working tree and full Git history | None — unchanged; the TVmaze API needs no key |
+| `node_modules/` or build output tracked | None |
+| Lockfile tracked and dependency tree pinned | Yes — 29 packages, `jsdom` 31.0.1 |
+| API-supplied HTML still stripped before rendering | Yes — no change to the summary handling |
+| Outbound requests match what is documented | **Now yes** — TVmaze API, TVmaze images, Google Fonts |
+| README covers all seven required topics | Yes |
+
+No issues remain open in this project.
 
 ## Remaining limitations
 

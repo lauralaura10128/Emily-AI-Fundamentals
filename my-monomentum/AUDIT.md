@@ -1,7 +1,7 @@
 # Pre-publication audit — my-monomentum
 
 Audit of this project before publishing the repository publicly.
-Date: 24 November 2026. Re-run after the fixes below were applied.
+First run 24 November 2026; second run 14 December 2026 (results at the end).
 
 ## What was checked
 
@@ -82,6 +82,30 @@ same pass were:
 | Issue | Fix |
 | --- | --- |
 | Repository had no licence at its root | Added MIT `LICENSE` at the repository root (this project already carried its own) |
+
+## Second run — 14 December 2026
+
+Re-audited after an external review of the published repository.
+
+**New issue found, now fixed:** this document claimed "Nothing the user types is
+transmitted anywhere." That is false — the search bar navigates to
+`google.com/search`, so a submitted query leaves the browser. The claim held for
+stored data (name, priorities, notes) but was written as a blanket statement. Both
+this file and the README now say so explicitly. A privacy claim an audit cannot
+support is a defect in the audit, not a wording preference.
+
+Re-checks performed, and their results:
+
+| Check | Result |
+| --- | --- |
+| Secrets in working tree and full Git history | None — unchanged; this project has no credentials |
+| `*.pem` / `*.crx` / `*.zip` tracked or in history | None — the extension signing key has never been committed |
+| `manifest.json` permissions still minimal | Yes — `storage` plus exactly two hosts |
+| Outbound requests match what is documented | **Now yes** — Open-Meteo, Unsplash images, and the search bar, which was previously undocumented |
+| Personal data | Unchanged: first name as the default greeting, city-level Lisbon coordinates, real name in `LICENSE`. All deliberate |
+| README covers all seven required topics | Yes |
+
+No issues remain open in this project.
 
 ## Remaining limitations
 

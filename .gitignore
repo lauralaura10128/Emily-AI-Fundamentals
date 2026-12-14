@@ -21,3 +21,7 @@ node_modules/
 .env
 *.env
 secrets.*
+
+# Scraper output written to the repository root by mistake
+# (the real snapshot lives at get-books/data/books.csv)
+/books.csv
