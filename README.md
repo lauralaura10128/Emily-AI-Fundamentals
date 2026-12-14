@@ -70,7 +70,7 @@ this file, and the corresponding sections in each project README.
 
 → [folder](get-books/) · [README](get-books/README.md)
 
-Crawls all 50 catalogue pages of [books.toscrape.com](https://books.toscrape.com) (a
+Crawls all 50 categories of [books.toscrape.com](https://books.toscrape.com) (a
 public sandbox built for practising scraping), writes one CSV row per book, loads
 those rows into a Supabase table, and serves a web page that queries that table live
 and lets you filter and sort the results in the browser.
@@ -81,7 +81,7 @@ So the project covers the full path end to end: **scrape → CSV → database �
 
 | File | What it does |
 | --- | --- |
-| [`scraper/books_scraper.py`](get-books/scraper/books_scraper.py) | The scraper itself. 50 listing requests by default; `--details` also opens each book's own page for UPC, tax, stock count and description. |
+| [`scraper/books_scraper.py`](get-books/scraper/books_scraper.py) | The scraper itself. 81 listing requests by default (the homepage for the category list, then 80 category pages); `--details` also opens each book's own page for UPC, tax, stock count and description. |
 | [`scraper/generic_scraper.py`](get-books/scraper/generic_scraper.py) | The same idea made reusable — you describe a site's repeating item and its fields with CSS selectors, and it writes a CSV for any static page. |
 | [`data/books.csv`](get-books/data/books.csv) | A snapshot of the scrape: 1,000 books with title, price, availability, rating and links. |
 | [`supabase/schema.sql`](get-books/supabase/schema.sql) | The Postgres table, with `detail_url` as the upsert key so re-running the scrape updates rather than duplicates. |

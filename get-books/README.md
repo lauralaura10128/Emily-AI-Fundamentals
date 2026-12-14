@@ -1,7 +1,7 @@
 # get-books
 
 Scrapes every book from [books.toscrape.com](https://books.toscrape.com) (1,000 titles
-across 50 pages), stores them in a Supabase (Postgres) table, and serves an
+across 50 categories), stores them in a Supabase (Postgres) table, and serves an
 interactive web explorer that reads that table live.
 
 ## Purpose
@@ -43,8 +43,11 @@ permitted and intended.
 - Reads the 50 category links from the sidebar, then crawls each category in turn,
   following its `li.next a` links until there is no next page. Crawling by category
   rather than through the flat catalogue means **every row knows its category**,
-  which the table and the explorer both filter on — and it costs no extra requests,
-  since the same 1,000 books are spread over the same listing pages either way.
+  which the table and the explorer both filter on. It does cost some extra requests:
+  the 50 categories span 80 listing pages plus the homepage, against 50 pages for a
+  flat crawl, because 38 of the categories hold fewer than one full page of 20 books.
+  That is 81 requests instead of 50 — a worthwhile trade for a column that cannot be
+  recovered any other way without opening all 1,000 detail pages.
 - For each `article.product_pod` it reads title, price, availability, star rating,
   the detail-page URL and the cover image URL.
 - `--details` additionally opens each book's own page for UPC, product type, tax,
